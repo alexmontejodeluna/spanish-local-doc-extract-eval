@@ -1,6 +1,6 @@
-# Can a local LLM safely extract Spanish business documents into an ERP?
+﻿# Can a local LLM safely extract Spanish business documents into an ERP?
 
-*Local CPU benchmark (`llama.cpp`, `Qwen2.5-1.5B` & `Qwen2.5-3B` Q4_K_M) · Python 3.11+ · 5/5 `pytest` checks · MIT*
+[![tests](https://github.com/alexmontejodeluna/spanish-local-doc-extract-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/alexmontejodeluna/spanish-local-doc-extract-eval/actions/workflows/tests.yml)
 
 Extracting supplier invoices, credit notes, and service orders into an ERP is a common enterprise LLM task—and sending raw Spanish financial documents with NIF/CIF tax IDs and IBANs to external APIs often triggers GDPR and vendor-governance friction. Running a small local model on CPU solves the data-residency problem, and grammar-constrained decoding (`JSON Schema` / GBNF in `llama.cpp`) promises guaranteed structured output.
 
