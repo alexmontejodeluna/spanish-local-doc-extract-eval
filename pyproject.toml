@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doceval"
+version = "0.1.0"
+description = "Benchmark of local CPU LLMs (Qwen2.5 1.5B & 3B via llama.cpp) for Spanish business document extraction: free JSON vs GBNF JSON Schema vs Pydantic v2 cross-field validation."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Alejandro Montejo de Luna" }]
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.7",
+  "requests>=2.31",
+  "numpy>=1.26",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+doceval = "doceval.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
