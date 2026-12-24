@@ -1,0 +1,37 @@
+name: Invoice review lab
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Replay the model decisions and check generated files
+        run: |
+          pip install -r review_lab/requirements.txt playwright==1.56.0
+          export PYTHONPATH=src
+          python -m doceval.build_review
+          git diff --exit-code -- review_lab
+          python -m unittest discover -s tests -p test_review_lab.py
+      - name: Build and verify the non-root service
+        run: |
+          docker build -t invoice-review -f review_lab/Dockerfile .
+          docker run -d --name lab -p 127.0.0.1:8000:8000 invoice-review
+          python review_lab/check_service.py
+          python review_lab/check_browser.py
+      - name: Print service logs
+        if: failure()
+        run: docker logs lab || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: invoice-review-lab
+          if-no-files-found: error
+          path: |
+            review-*.png
+            review_lab/index.html
+            review_lab/measurements.json

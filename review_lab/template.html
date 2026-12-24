@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-server="off">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoice Review Lab · Alejandro Montejo de Luna</title>
+<meta name="description" content="Explore archived invoice extraction decisions, human review and the limits of automated checks.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142938;background:#f5f6f2;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}main,nav{max-width:1180px;margin:auto;padding:0 28px}nav,header,.line,.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:14px}nav{height:80px}header{align-items:flex-end;margin:38px 0 30px}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,4.6vw,60px);letter-spacing:-.054em;line-height:1.04;max-width:730px;margin:12px 0 16px}h2{font-size:23px;letter-spacing:-.035em}h3{font-size:18px}p{color:#455c68;max-width:760px}button,select{font:inherit;font-weight:600;cursor:pointer;color:inherit;border:1px solid #c8d2d3;border-radius:8px;background:white;padding:9px 14px}button:hover,select:hover{border-color:#087870}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #2773bc;outline-offset:3px}button:disabled{opacity:.55;cursor:default}select{max-width:100%;min-width:0}a{color:#11685e;text-underline-offset:3px}.brand{font-size:18px;letter-spacing:-.035em}.brand:before{content:"";display:inline-block;width:19px;height:20px;margin-right:10px;vertical-align:-3px;background:linear-gradient(90deg,#0d8273 24%,transparent 24% 38%,#0d8273 38% 62%,transparent 62% 76%,#162d3e 76%);transform:skew(-12deg)}.eyebrow,small{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.07em;color:#19685f}.bar{height:15px;display:flex;overflow:hidden;border-radius:4px;background:#dce4ec}.bar i{display:block}.good{background:#087f71}.bad{background:#dd673e}.hold{background:#c9d6e0}.pill{display:inline-block;border-radius:5px;padding:4px 8px;font-weight:600;font-size:13px;background:#e6f4ef;color:#116155}.failure{background:#fee9dc;color:#8f3317}.held{background:#e8eef4;color:#41546c}.grid{display:grid;grid-template-columns:1.62fr 1fr;gap:18px}.box{background:#fff;border:1px solid #d5dfde;padding:26px;border-radius:15px;min-width:0}.box p{font-size:15px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:0 0 18px;background:#142b3a;color:white;border:0;padding:25px 0}.metrics div{padding:0 28px;border-right:1px solid #3c5260}.metrics div:last-child{border:0}.metrics span{color:#c3d6dc;font-size:14px}.metrics strong{font-size:clamp(26px,3vw,41px);display:block;text-wrap:nowrap;letter-spacing:-.04em}.metrics div:first-child strong{color:#6be0c3}.row{display:grid;grid-template-columns:minmax(155px,1fr) 1.35fr 62px 65px;gap:13px;font-size:14px;text-align:right}button.row{width:100%;padding:14px 10px;border:1px solid transparent;border-bottom-color:#ebeeee;border-radius:5px}button.row:hover{background:#f1f8f6}.row[aria-pressed=true]{background:#eaf7f1;border:1px solid #81bdae}.row span:first-child{text-align:left}.head{margin:23px 10px 0;color:#64727a;font-size:12px}.legend{display:flex;gap:14px;margin:18px 0 5px;color:#405364;flex-wrap:wrap;font-size:13px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}label{font-weight:600;font-size:14px}input{width:100%;accent-color:#077a68}.note{border-left:3px solid #178a73;padding:0 0 0 14px;margin:18px 0 0}.dark{background:#163749;color:white;border:1px solid #163749}hr{border:0;border-bottom:1px solid #dfe4e5;margin:20px 0}.tools{flex-wrap:wrap;justify-content:flex-start}.tools button{font-size:14px}.caseGrid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:16px 0}.caseGrid button{border:2px solid transparent;padding:8px 0;font:600 14px system-ui}.caseGrid button[aria-pressed=true]{border-color:#122d3c}.full{margin-top:18px}#detail p{overflow-wrap:anywhere;margin-top:8px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px;text-align:right;border-bottom:1px solid #e6eaed}th:first-child,td:first-child{text-align:left}footer{padding:28px 0 42px;font-size:14px}.sub{color:#516976;font-size:14px}.narrow{max-width:270px}.big{font-size:30px;font-weight:700;letter-spacing:-.04em}.money{margin-top:16px}#warning{margin-top:10px}#live .tools{margin:12px 0}#live p{overflow-wrap:anywhere}button[hidden],section[hidden]{display:none}
+@media(max-width:900px){.grid{grid-template-columns:1fr}header{display:block;margin:18px 0 24px}header select{margin-top:12px}.metrics div{padding:0 15px}.caseGrid{gap:7px}.line{flex-wrap:wrap}}
+@media(max-width:620px){main,nav{padding:0 14px}nav{height:66px}.box{padding:16px}.metrics{grid-template-columns:1fr 1fr;gap:16px 0;padding:15px 0}.metrics div:nth-child(2){border:0}.brand{font-size:16px}.row{grid-template-columns:1.8fr 1fr 43px 40px;font-size:12px;gap:6px}.head{margin:15px 3px 4px;font-size:11px}button.row{padding:12px 3px}.caseGrid{grid-template-columns:repeat(8,1fr);gap:3px}.caseGrid button{font-size:12px}nav button{font-size:13px;padding:8px}th,td{font-size:12px;padding:7px 3px}h2{font-size:20px}#export{display:none}.legend{gap:7px;font-size:12px}.line{gap:6px}.narrow{max-width:100%}}
+</style>
+<nav><strong class="brand">Invoice Review Lab</strong><div class="tools"><button id="lang">ES</button><button id="export" class="dark">JSON ↓</button></div></nav>
+<main>
+<header><div><div class="eyebrow" id="scope"></div><h1 id="question"></h1><p id="subtitle"></p></div><div><label for="policy" id="plabel"></label><br><select class="narrow" id="policy"></select></div></header>
+<section class="box metrics" id="metrics" aria-live="polite"></section>
+<div class="grid">
+<section class="box"><h2 id="strategy"></h2><div class="legend" id="legend"></div><div id="rows"></div><p class="note" id="read"></p></section>
+<section class="box"><h2 id="inspect"></h2><div id="cases" class="caseGrid"></div><div id="detail" aria-live="polite"></div></section>
+</div>
+<div class="grid full">
+<section class="box"><h2 id="stress"></h2><p id="stext"></p><table id="faults"></table><p class="note" id="blind"></p></section>
+<section class="box"><h2 id="cost"></h2><p id="assume"></p><div id="sliders"></div><hr><div class="sub" id="total"></div><div id="price" class="big"></div><p id="winner"></p><p class="note" id="warning"></p></section>
+</div>
+<section class="box full" id="live" hidden><h2 id="queue"></h2><p id="counts"></p><div class="tools"><select id="job" aria-label="Job"></select><button id="approve"></button><button id="reject"></button><button id="reconcile"></button></div><div class="tools"><select id="fault" aria-label="Fault"></select><button class="dark" id="send"></button></div><p id="trace" role="status"></p></section>
+<section class="box full"><h2 id="limits"></h2><p id="method"></p><div class="tools full"><button id="download" class="dark">JSON ↓</button><a href="https://github.com/alexmontejodeluna/spanish-local-doc-extract-eval/tree/main/review_lab">GitHub ↗</a></div></section>
+<footer>© Alejandro Montejo de Luna · <span id="credit"></span></footer>
+</main>
+<script>
+'use strict';
+const data=/*REPORT*/, $=id=>document.getElementById(id);
+let es=navigator.language.startsWith('es'), policy='selective', selected=12;
+const t=(a,b)=>es?b:a, set=(id,x)=>$(id).textContent=x;
+const names=()=>es?['Solo esquema 3B','Reglas 1,5B','Reglas 3B','Fuente 1,5B','Cascada','Selectiva','Consenso','3B estricto']:['3B schema only','1.5B rules','3B rules','1.5B source','Cascade','Selective','Consensus','3B strict'];
+const ids=Object.keys(data.runs), name=id=>names()[ids.indexOf(id)];
+const fmt=(x,n=2)=>x.toLocaleString(es?'es-ES':'en-GB',{minimumFractionDigits:n,maximumFractionDigits:n});
+const labels=()=>es?['Exactas','Discrepancias','A revisión']:['Exact','Mismatched','Review'];
+const prices=[3,50,1];
+function setup(){
+ document.documentElement.lang=es?'es':'en';
+ set('lang',es?'EN':'ES');set('scope',t('40 synthetic documents · 80 archived predictions','40 documentos sintéticos · 80 predicciones archivadas'));
+ set('question',t('When is a second model worth it?','¿Cuándo compensa un segundo modelo?'));
+ set('subtitle',t('Compare eight policies on the same Spanish documents. Pick a row, then inspect an individual decision.','Compara ocho estrategias con los mismos documentos en español. Elige una fila y examina cada decisión.'));
+ set('plabel',t('Selected policy','Estrategia elegida'));
+ $('policy').innerHTML=ids.map(id=>'<option value="'+id+'">'+name(id)+'</option>').join('');
+ set('strategy',t('Which documents pass?','¿Qué documentos pasan?'));set('inspect',t('Inspect a document','Explora un documento'));
+ $('legend').innerHTML=['good','bad','hold'].map((c,i)=>'<span><i class="'+c+'"></i>'+labels()[i]+'</span>').join('');
+ set('stress',t('What can slip through?','¿Qué se puede escapar?'));
+ set('stext',t('Holds per 28 altered reference records. This separate test changes one condition at a time.','Retenciones por cada 28 referencias alteradas. Esta prueba independiente modifica una condición cada vez.'));
+ const changes=es?['N.º de documento','Fecha de emisión','Total +5 €','Nombre del proveedor','Etiqueta duplicada','Nombre alterado en ambos']:['Document number','Issue date','Total +€5','Supplier name','Duplicate label','Name altered in both'];
+ $('faults').innerHTML='<thead><tr>'+[t('Change','Cambio'),t('Rules','Reglas'),t('Source','Fuente'),t('Strict','Estricto')].map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+Object.values(data.stress).map((r,i)=>'<tr><td>'+changes[i]+'</td><td>'+r.legacy_held+'</td><td>'+r.evidence_held+'</td><td>'+r.strict_held+'</td></tr>').join('')+'</tbody>';
+ set('blind',t('When source and output share the same wrong name, none of these checks detects it. Verify suppliers independently.','Si fuente y extracción comparten el nombre erróneo, ningún control lo detecta. Hay que contrastarlo con un registro independiente.'));
+ set('cost',t('Cost assumptions','Supuestos de coste'));set('assume',t('Hypothetical euros for this batch.','Euros hipotéticos para este lote.'));
+ $('sliders').innerHTML=[t('Review','Revisión'),t('Mismatch','Discrepancia'),t('CPU hour','Hora de CPU')].map((s,i)=>'<div class="money line"><label for="s'+i+'">'+s+'</label><strong id="v'+i+'"></strong></div><input id="s'+i+'" type="range" min="0" max="'+[20,200,40][i]+'" value="'+prices[i]+'">').join('');
+ prices.forEach((v,i)=>$('s'+i).oninput=e=>{prices[i]=Number(e.target.value);cost()});
+ set('warning',t('A mismatch includes spelling differences. The sliders assume every mismatch costs the same and human review is perfect.','Las discrepancias incluyen cambios en nombres. Se supone que todas cuestan lo mismo y que la revisión humana es perfecta.'));
+ set('limits',t('How to read this experiment','Cómo interpretar el experimento'));
+ set('method',t('Personal project. Timings sum archived Qwen2.5 calls. Changes in model loading, queueing and reviewer time are excluded. The selective policy was designed after inspecting these examples. The paired interval for seconds saved per document versus 3B strict includes zero (−0.343 to 1.875). Run FastAPI locally for the persistent simulated ERP queue.','Proyecto personal. Los tiempos suman llamadas archivadas de Qwen2.5 y excluyen la carga de modelos, las colas y la revisión. La regla selectiva se diseñó tras ver estos ejemplos. El intervalo emparejado de segundos ahorrados por documento frente a 3B estricto incluye el cero (−0,343 a 1,875). Ejecuta FastAPI en local para usar la cola persistente del ERP simulado.'));
+ set('credit',t('Recorded inference · No live transactions','Inferencia registrada · Sin transacciones reales')); set('download',t('Download report ↓','Descargar informe ↓'));
+ draw(); if(live) setupLive();
+}
+function choose(id){policy=id;draw()}
+function draw(){
+ $('policy').value=policy;
+ const run=data.runs[policy],s=run.summary;
+ $('metrics').innerHTML=[s.exact+' / 40',s.held,s.incorrect,fmt(s.seconds)+' s'].map((v,i)=>'<div><span>'+[t('Exact & accepted','Exactas aceptadas'),t('Human review','Revisión humana'),t('Accepted with issues','Aceptadas con fallos'),t('CPU replay','CPU acumulada')][i]+'</span><strong>'+v+'</strong></div>').join('');
+ $('rows').innerHTML='<div class="row head"><span>'+t('Policy','Estrategia')+'</span><span>'+t('40 docs','40 docs')+'</span><span>'+t('Exact','Exactas')+'</span><span>CPU s</span></div>'+ids.map(id=>{
+ const x=data.runs[id].summary;
+ return '<button class="row" aria-pressed="'+(policy===id)+'" data-p="'+id+'"><span>'+name(id)+'</span><span class="bar">'+[x.exact,x.incorrect,x.held].map((q,i)=>'<i class="'+['good','bad','hold'][i]+'" style="width:'+q*2.5+'%"></i>').join('')+'</span><span>'+x.exact+'</span><span>'+fmt(x.seconds,0)+'</span></button>'}).join('');
+ document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{choose(b.dataset.p);document.querySelector('[data-p="'+policy+'"]').focus()});
+ set('read',[
+ t('Accept any schema-valid 3B output. All 12 defective sources pass.','Acepta cualquier salida válida de 3B. Pasan las 12 fuentes defectuosas.'),
+ t('1.5B with cross-field checks. Look at document 13.','1,5B con controles cruzados. Mira el documento 13.'),
+ t('3B with cross-field checks. Inspect the supplier on document 09.','3B con controles cruzados. Revisa el proveedor del documento 09.'),
+ t('1.5B with eight labelled source fields.','1,5B y cotejo de ocho campos de la fuente.'),
+ t('22 second calls. Even a suspicious source gets a second reading.','22 segundas lecturas. Hasta una fuente sospechosa pasa al otro modelo.'),
+ t('15 second calls. Stop on hard failures and check the supplier name.','15 segundas lecturas. Los fallos graves detienen el proceso y se comprueba el nombre del proveedor.'),
+ t('Both models must pass the checks and agree.','Los dos modelos deben pasar los controles y coincidir.'),
+ t('3B with the same nine source checks as the selective policy. Inspect 07.','3B con los mismos nueve controles de fuente que la selectiva. Mira el documento 07.')][ids.indexOf(policy)]);
+ inspect();cost();
+}
+function inspect(){
+ const list=data.runs[policy].rows,r=list[selected],status=d=>!d.accepted?2:d.bad?1:0;
+ $('cases').innerHTML=list.map((d,i)=>'<button data-idx="'+i+'" aria-pressed="'+(i===selected)+'" aria-label="'+d.id+' '+labels()[status(d)]+'" class="pill '+['','failure','held'][status(d)]+'">'+d.id.slice(-2)+'</button>').join('');
+ document.querySelectorAll('[data-idx]').forEach(b=>b.onclick=()=>{selected=Number(b.dataset.idx);inspect();$('cases').children[selected].focus()});
+ $('detail').innerHTML='<div class="line"><h3>'+r.id+'</h3><span class="pill '+['','failure','held'][status(r)]+'">'+labels()[status(r)]+'</span></div>';
+ const explain=[r.kind.replaceAll('_',' ')+' · '+(r.trap?t('Defective source','Fuente defectuosa'):t('Clean source','Fuente válida')),
+ (r.calls===2?'1.5B → 3B':r.model.endsWith('-3b')?'3B':'1.5B')+' · '+fmt(r.seconds)+' s',
+ t('Initial flags','Alertas iniciales')+' · '+(r.first.join(', ')||'—'),
+ t('Final flags','Alertas finales')+' · '+(r.reasons.join(', ')||'—'),
+ t('Differences from key','Diferencias con la referencia')+' · '+(r.fields.join(', ')||'—')];
+ for(const line of explain){let p=document.createElement('p');p.textContent=line;$('detail').appendChild(p)}
+}
+function amount(id){const x=data.runs[id].summary;return x.held*prices[0]+x.incorrect*prices[1]+x.seconds*prices[2]/3600}
+function cost(){
+ prices.forEach((v,i)=>set('v'+i,v+' €'));set('total',name(policy));set('price',fmt(amount(policy))+' €');
+ let min=Math.min(...ids.map(amount));set('winner',t('Lowest cost','Coste mínimo')+' · '+ids.filter(id=>amount(id)===min).map(name).join(' / ')+' · '+fmt(min)+' €');
+}
+function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({policy,assumptions:{review:prices[0],issue:prices[1],cpuHour:prices[2]},estimatedEuros:amount(policy),...data},null,2)],{type:'application/json'}));a.download='invoice-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('lang').onclick=()=>{es=!es;setup()};$('policy').onchange=e=>choose(e.target.value);$('export').onclick=$('download').onclick=download;
+const live=document.documentElement.dataset.server==='on';
+let state;
+function setupLive(){
+ $('live').hidden=false;set('queue',t('Local queue · selective policy only','Cola local · solo estrategia selectiva'));
+ set('approve',t('Approve','Aprobar'));set('reject',t('Reject','Rechazar'));set('reconcile',t('Reconcile','Conciliar'));set('send',t('Dispatch next','Enviar siguiente'));
+ $('fault').innerHTML=['none','lost_ack','offline'].map((v,i)=>'<option value="'+v+'">'+[t('Normal','Normal'),t('Lose reply','Perder respuesta'),t('ERP offline','ERP sin conexión')][i]+'</option>').join('');call('queue');
+}
+async function call(path,body){
+ try{
+ const res=await fetch('/api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json','X-Lab-Action':'simulate'},body:JSON.stringify(body)}:{});
+ const d=await res.json();if(!res.ok)throw Error(d.detail);
+ state=d;let old=$('job').value;
+ $('job').innerHTML=d.jobs.map(j=>'<option value="'+j.id+'">'+j.id+' · '+j.state+'</option>').join('');
+ if(old)$('job').value=old;
+ set('counts',d.receipts.length+t(' simulated receipts · ',' recibos simulados · ')+d.events.length+t(' events',' eventos'));trace()
+ }catch(err){set('trace',String(err))}
+}
+function current(){return state.jobs.find(j=>j.id===$('job').value)}
+function trace(){
+ let j=current();$('approve').disabled=j.state!=='review'||j.reasons.join()!=='source:supplier_name';$('reject').disabled=j.state!=='review';$('reconcile').disabled=j.state!=='dead';
+ set('trace',[...j.reasons,...state.events.filter(e=>e.id===j.id).map(e=>e.action)].join(' → '));
+}
+$('job').onchange=trace;$('send').onclick=()=>call('dispatch',{fault:$('fault').value});
+$('reconcile').onclick=()=>call('reconcile/'+current().id,{});
+for(let k of ['approve','reject'])$(k).onclick=()=>call('review/'+current().id,{approve:k==='approve',version:current().version});
+setup()
+</script>
+</html>

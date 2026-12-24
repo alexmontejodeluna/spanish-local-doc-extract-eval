@@ -1,0 +1,126 @@
+{
+  "summary": {
+    "schema": {
+      "auto": 40,
+      "exact": 25,
+      "incorrect": 15,
+      "held": 0,
+      "traps": 12,
+      "calls": 40,
+      "seconds": 299.42
+    },
+    "small": {
+      "auto": 21,
+      "exact": 18,
+      "incorrect": 3,
+      "held": 19,
+      "traps": 0,
+      "calls": 40,
+      "seconds": 154.31
+    },
+    "large": {
+      "auto": 27,
+      "exact": 25,
+      "incorrect": 2,
+      "held": 13,
+      "traps": 0,
+      "calls": 40,
+      "seconds": 299.42
+    },
+    "evidence": {
+      "auto": 18,
+      "exact": 18,
+      "incorrect": 0,
+      "held": 22,
+      "traps": 0,
+      "calls": 40,
+      "seconds": 154.31
+    },
+    "cascade": {
+      "auto": 26,
+      "exact": 26,
+      "incorrect": 0,
+      "held": 14,
+      "traps": 0,
+      "calls": 62,
+      "seconds": 320.58
+    },
+    "selective": {
+      "auto": 26,
+      "exact": 26,
+      "incorrect": 0,
+      "held": 14,
+      "traps": 0,
+      "calls": 55,
+      "seconds": 267.98
+    },
+    "consensus": {
+      "auto": 17,
+      "exact": 17,
+      "incorrect": 0,
+      "held": 23,
+      "traps": 0,
+      "calls": 80,
+      "seconds": 453.73
+    },
+    "strict": {
+      "auto": 25,
+      "exact": 25,
+      "incorrect": 0,
+      "held": 15,
+      "traps": 0,
+      "calls": 40,
+      "seconds": 299.42
+    }
+  },
+  "stress": {
+    "document": {
+      "n": 28,
+      "legacy_held": 0,
+      "evidence_held": 28,
+      "strict_held": 28
+    },
+    "date": {
+      "n": 28,
+      "legacy_held": 0,
+      "evidence_held": 28,
+      "strict_held": 28
+    },
+    "total": {
+      "n": 28,
+      "legacy_held": 28,
+      "evidence_held": 28,
+      "strict_held": 28
+    },
+    "supplier_name": {
+      "n": 28,
+      "legacy_held": 0,
+      "evidence_held": 0,
+      "strict_held": 28
+    },
+    "duplicate_label": {
+      "n": 28,
+      "legacy_held": 0,
+      "evidence_held": 28,
+      "strict_held": 28
+    },
+    "both_changed": {
+      "n": 28,
+      "legacy_held": 0,
+      "evidence_held": 0,
+      "strict_held": 0
+    }
+  },
+  "intervals": {
+    "cascade": [
+      -1.694,
+      -0.529,
+      0.598
+    ],
+    "selective": [
+      -0.343,
+      0.786,
+      1.875
+    ]
+  }
+}
