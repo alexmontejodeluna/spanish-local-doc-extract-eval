@@ -1,5 +1,14 @@
 ﻿# Can a local LLM safely extract Spanish business documents into an ERP?
 
+## [Invoice Review Lab · Open the English / Spanish demo](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/spanish-local-doc-extract-eval/ba9fedc39c68ebeb965b3566e42f2a46ccdb7241/review_lab/index.html)
+
+**Would you send every failed extraction to a larger model?** On this synthetic archive, a selective second read accepted the same 26 exact documents as a blanket cascade with 15 second calls instead of 22. In a separate stress test, all 28 altered supplier names slipped through when the source and prediction changed together.
+
+[Decision explorer and FastAPI service](review_lab) · [Measured results](review_lab/measurements.json) · [Docker, API and browser checks](https://github.com/alexmontejodeluna/spanish-local-doc-extract-eval/actions/runs/51473150067) · [Offline HTML](https://raw.githubusercontent.com/alexmontejodeluna/spanish-local-doc-extract-eval/main/review_lab/index.html)
+
+The new lab reuses the 80 grammar-constrained predictions below and adds a persistent review queue, a simulated ERP and a recovery test. It is an exploratory personal project. The original inference benchmark follows.
+
+
 [![tests](https://github.com/alexmontejodeluna/spanish-local-doc-extract-eval/actions/workflows/tests.yml/badge.svg)](https://github.com/alexmontejodeluna/spanish-local-doc-extract-eval/actions/workflows/tests.yml)
 
 Extracting supplier invoices, credit notes, and service orders into an ERP is a common enterprise LLM task—and sending raw Spanish financial documents with NIF/CIF tax IDs and IBANs to external APIs often triggers GDPR and vendor-governance friction. Running a small local model on CPU solves the data-residency problem, and grammar-constrained decoding (`JSON Schema` / GBNF in `llama.cpp`) promises guaranteed structured output.
